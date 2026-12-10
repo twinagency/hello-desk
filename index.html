@@ -4,7 +4,7 @@
 <meta name="description" content="Hello Desk is an AI receptionist that answers calls, replies to messages, books appointments and follows up with your customers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'8'%20fill%3D'%23635bff'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'17'%20fill%3D'white'%20text-anchor%3D'middle'%3EH%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0a2540;--slate:#425466;--soft:#697386;--blurple:#635bff;--blurple-d:#5145e5;--pale:#f6f9fc;--line:#e3e8ee;--cyan:#00d4ff;--pink:#ff80b5;--orange:#ffb15c;--green:#16a37a;
 --shadow:0 50px 100px -20px rgba(50,50,93,.25),0 30px 60px -30px rgba(0,0,0,.3);--shadow-s:0 13px 27px -5px rgba(50,50,93,.18),0 8px 16px -8px rgba(0,0,0,.18)}
@@ -201,8 +201,96 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 .short{display:none}
 @media (max-width:520px){.long{display:none}.short{display:inline}.btn{padding:11px 16px}.bar .btn{font-size:14px;padding:9px 14px}.try{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Hello Desk theme: Zapier-scale type, Jamie calm paper + product frame, Samsung tiles, Blend night + light trails ===== */
+.t-hd{--paper:#fbfaf7;--ink:#14110f;--navy:#14110f;--slate:#4d4842;--soft:#7a746c;--blurple:#0a8fb0;--acc:#0096b8;--teal:#00b1d2;--sky:#7de7f9;--mint:#77ffaa;--night:#0e0033;--pale:#f3f1ec;--line:#e6e2da;--tint:#e2f5f9;background:var(--paper);font-family:Onest,Inter,-apple-system,"Segoe UI",sans-serif}
+.t-hd header{background:rgba(251,250,247,.86)}
+.t-hd .brand{font-weight:600;letter-spacing:-.04em;font-size:23px}
+.t-hd nav{font-weight:500}.t-hd nav a:not(.btn):hover{color:var(--acc)}
+.t-hd .btn{border-radius:8px;padding:12px 18px;font-weight:600}
+.t-hd .btn-p,.t-hd .btn-d{background:var(--ink);color:#fff}.t-hd .btn-p:hover,.t-hd .btn-d:hover{background:var(--acc)}
+.t-hd .btn-s{background:#ebe8e2;color:var(--ink);box-shadow:none}.t-hd .btn-s:hover{background:#e1ddd5;color:var(--ink)}
+.t-hd .link{color:var(--acc)}.t-hd .link:hover{color:var(--ink)}
+.t-hd .eyebrow{color:var(--acc);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.t-hd .h2{font-weight:500;letter-spacing:-.035em;font-size:clamp(34px,4.6vw,58px);line-height:1.04}
+.t-hd .grad{background:none;-webkit-text-fill-color:currentColor;color:var(--acc)}
+.t-hd .lead{color:var(--slate)}
+/* hero */
+.t-hd .hero{padding:56px 0 40px}
+.t-hd .hero .wrap{display:block}
+.hd-cap{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:500;margin-bottom:22px}
+.t-hd h1{font-weight:500;font-size:clamp(60px,11.2vw,164px);line-height:.92;letter-spacing:-.055em;color:var(--ink)}
+.t-hd h1 .acc{color:var(--acc)}
+.hd-rule{height:1px;background:var(--ink);margin:42px 0 28px}
+.hd-sub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.hd-sub .lead{margin:0;font-size:20px;max-width:560px}
+.hd-sub .cta-row{margin:0;justify-content:flex-end}
+.t-hd .try{border-left:0;padding:0;margin:18px 0 0;font-size:14px;color:var(--soft)}.t-hd .try b{color:var(--ink)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:22px 0 0;justify-content:flex-end}
+.trust li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--slate)}.trust .i{width:17px;height:17px;color:var(--ink)}
+.frame{position:relative;margin-top:48px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#132a5c 0,#0e0033 45%,#060216 100%);clip-path:polygon(0 0,100% 0,100% 100%,40% 100%,37% 94%,0 94%);padding:56px 0 110px}
+.frame canvas#trails{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,transparent 40%,rgba(6,2,22,.55));pointer-events:none}
+.t-hd .frame .stage{position:relative;z-index:1;max-width:820px;margin:0 auto;min-height:770px}
+.t-hd .slot.new{background:linear-gradient(135deg,#0096b8,#00c7a0)}.t-hd .slot.new.in{box-shadow:0 6px 14px -4px #00b1d2aa}
+.t-hd .avatar i{border-color:#00b1d255}
+.t-hd .ln b{color:var(--acc)}.t-hd .ln.c b{color:#e8710a}
+/* tiles (Samsung) */
+.t-hd .pale{background:var(--pale)}
+.t-hd .sec{padding:120px 0}
+.t-hd #dashboard{background:var(--paper)}
+.t-hd .records{max-width:none;gap:16px}
+.t-hd .rec{background:var(--pale);box-shadow:none;border-radius:6px;padding:44px 40px;text-align:center}
+.t-hd .rec:hover{transform:none;box-shadow:inset 0 0 0 1px var(--line)}
+.t-hd .rec-top{flex-direction:column-reverse;gap:22px;margin-bottom:22px}
+.t-hd .rec .ic{width:72px;height:72px;border-radius:50%}.t-hd .rec .ic .i{width:30px;height:30px}
+.t-hd .rec h3{font-size:30px;font-weight:500;letter-spacing:-.03em}
+.t-hd .ic.b{background:var(--tint);color:var(--acc)}
+.t-hd .flist{grid-template-columns:1fr 1fr;gap:12px}
+.t-hd .feat{flex-direction:column;align-items:flex-start;background:var(--pale);box-shadow:none;border-radius:6px;padding:24px;gap:16px;min-height:170px}
+.t-hd .feat:hover{transform:none;box-shadow:inset 0 0 0 1px var(--line)}
+.t-hd .feat .tick{display:none}.t-hd .feat strong{font-size:18px;font-weight:600}
+.t-hd .card{box-shadow:0 0 0 1px var(--line)}
+.t-hd .frame .card{box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.t-hd .callbox{border-radius:8px}
+.t-hd .cb-side{background:var(--pale)}
+.t-hd .chip,.t-hd .field.got .ic{background:var(--tint);color:var(--acc)}
+.t-hd .track b{background:var(--ink)}
+.t-hd .ctrls .playbtn{background:var(--ink);box-shadow:none}.t-hd .ctrls .playbtn:hover{background:var(--acc)}
+.t-hd .speaker{color:var(--acc)}
+/* night band (Blend) */
+.t-hd .dark{background:var(--night)}.t-hd .dark .eyebrow{color:var(--mint)}.t-hd .stats div{border-color:var(--mint)}
+.t-hd .lines stop:first-child{stop-color:#0096b8}.t-hd .lines stop:last-child{stop-color:#00c7a0}.t-hd .lines circle{fill:#00b1d2}
+.t-hd .node .ball{color:var(--acc);box-shadow:0 0 0 1px var(--line)}
+.t-hd .node.mid .ball{background:var(--night);color:#fff;box-shadow:0 0 0 6px #00b1d222,0 20px 40px -14px rgba(14,0,51,.6)}
+/* industries + faq (Zapier rules) */
+.t-hd .tab{border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:transparent}
+.t-hd .tab[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
+.t-hd .ind-card{border-radius:8px}.t-hd .ind-body li .i{color:var(--acc)}
+.t-hd .faq{max-width:none}.t-hd .faq details,.t-hd .faq details:first-child{border-color:var(--ink)}
+.t-hd .faq summary{font-size:clamp(18px,1.8vw,22px);padding:26px 0}
+.t-hd .faq summary i{background:transparent;box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.t-hd .faq details[open] summary i{background:var(--ink);color:#fff}
+.t-hd .final{text-align:left;background:var(--paper);border-top:1px solid var(--ink)}
+.t-hd .final .mesh2{display:none}
+.t-hd .final .h2{font-size:clamp(42px,7vw,104px);max-width:14ch}
+.t-hd .final .lead{margin-left:0}.t-hd .final .cta-row{justify-content:flex-start}
+.t-hd footer{background:var(--paper)}
+/* demo dashboard */
+.t-hd .dtab em{background:var(--teal);color:var(--night)}
+.t-hd .drow.on{background:var(--tint);box-shadow:inset 3px 0 var(--acc)}
+.t-hd .st.b{background:var(--tint);color:#0a7f99}
+@media (max-width:900px){
+ .hd-sub{grid-template-columns:1fr;gap:22px}.hd-sub .cta-row,.trust{justify-content:flex-start}
+ .hd-rule{margin:28px 0 22px}
+ .frame{margin-top:34px;padding:56px 14px 70px;border-radius:16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+ .t-hd .frame .stage{min-height:0}
+ .t-hd .sec{padding:84px 0}
+ .t-hd .flist{grid-template-columns:1fr}.t-hd .feat{min-height:0}
+ .t-hd .rec{padding:32px 24px}
+}
 </style></head>
-<body>
+<body class="t-hd">
 <header id="top"><div class="wrap bar">
  <a class="brand" href="#top">Hello Desk</a>
  <nav><a href="#how">How it works</a><a href="#industries">Industries</a><a href="#dashboard">Dashboard</a><a href="#faq">FAQ</a>
@@ -210,14 +298,17 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 </div></header>
 
 <main>
-<section class="hero"><div class="ribbon" aria-hidden="true"><canvas id="ribbon"></canvas></div><div class="wrap">
- <div>
-  <span class="pill"><b>NEW</b> Your AI receptionist, ready 24/7</span>
-  <h1>Every call, <span class="grad">answered.</span></h1>
-  <p class="lead">Never miss another customer enquiry. Your AI receptionist answers calls, replies to messages, books appointments and follows up with your customers.</p>
-  <div class="cta-row"><a class="btn btn-p" href="#how" data-play><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Hear it in action</a><button class="btn btn-s" data-demo="calls">View demo dashboard <svg class="i arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  <p class="try"><b>Try asking:</b> “I’d like to book an appointment next Thursday.”<small>Explore a sample conversation and dashboard. Please use made-up details.</small></p>
+<section class="hero hd-hero"><div class="wrap">
+ <span class="hd-cap">Your AI receptionist, ready 24/7</span>
+ <h1>Every call,<br><span class="acc">answered.</span></h1>
+ <div class="hd-rule"></div>
+ <div class="hd-sub">
+  <div><p class="lead">Never miss another customer enquiry. Your AI receptionist answers calls, replies to messages, books appointments and follows up with your customers.</p>
+  <p class="try"><b>Try asking:</b> “I’d like to book an appointment next Thursday.” Explore a sample conversation and dashboard. Please use made-up details.</p></div>
+  <div><div class="cta-row"><a class="btn btn-p" href="#how" data-play><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Hear it in action</a><button class="btn btn-s" data-demo="calls">View demo dashboard <svg class="i arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <ul class="trust"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Answers every call</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Books appointments</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Replies to messages</li></ul></div>
  </div>
+ <div class="frame"><canvas id="trails" aria-hidden="true"></canvas>
  <div class="stage" role="img" aria-label="Example: Hello Desk answers a call, books it into the calendar and texts a confirmation">
   <div class="toast" id="toast"><span class="tico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Messages<em>now</em></b><span>Hi Sarah, you’re booked for a deep clean on Thu 17 Dec at 2:15 pm. Reply C to change.</span></div></div>
   <div class="card console">
@@ -235,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
    <div class="chk" id="chk2"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Confirmation text sent to Sarah</div>
   </div>
  </div>
-</div></section>
+</div></div></section>
 
 <section class="sec pale center" id="dashboard"><div class="wrap">
  <h2 class="h2">Every call, booking and next step. In one place.</h2>
@@ -410,8 +501,8 @@ addEventListener("scroll",()=>$("header").classList.toggle("scrolled",scrollY>8)
  setInterval(()=>{if(!reduced&&tl.children.length){const s=Math.floor((performance.now()-t0)/1000);$("#clock").textContent="00:"+String(Math.min(59,s)).padStart(2,"0")}},500);
  // live voice waveform
  const cv=$("#voice"),cx=cv.getContext("2d");let cw=0,ch=0;const sz=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cw=r.width;ch=r.height;cv.width=cw*dpr;cv.height=ch*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};sz();addEventListener("resize",sz);
- let lvl=0,col=[99,91,255];
- function wave(now){const tgt=speaking?1:.12;lvl+=(tgt-lvl)*.08;const target=speaking==="c"?[232,113,10]:[99,91,255];col=col.map((v,i)=>v+(target[i]-v)*.08);
+ const ACC=document.body.classList.contains("t-hd")?[0,150,184]:[99,91,255];let lvl=0,col=ACC.slice();
+ function wave(now){const tgt=speaking?1:.12;lvl+=(tgt-lvl)*.08;const target=speaking==="c"?[232,113,10]:ACC;col=col.map((v,i)=>v+(target[i]-v)*.08);
   cx.clearRect(0,0,cw,ch);const N=Math.floor(cw/5),mid=ch/2,t=now/1000;
   for(let i=0;i<N;i++){const x=i*5+2.5,e=Math.sin(Math.PI*i/N),n=(Math.sin(i*.55+t*7.3)*.5+Math.sin(i*.21-t*4.1)*.35+Math.sin(i*1.7+t*11)*.15),h=Math.max(1.5,(.18+.82*Math.abs(n))*e*lvl*(mid-6));
    const g=cx.createLinearGradient(0,mid-h,0,mid+h);g.addColorStop(0,`rgba(${col.map(Math.round)},.95)`);g.addColorStop(1,`rgba(${col.map(Math.round)},.35)`);cx.fillStyle=g;
@@ -419,6 +510,20 @@ addEventListener("scroll",()=>$("header").classList.toggle("scrolled",scrollY>8)
   requestAnimationFrame(wave)}
  if(reduced){finalState();lvl=.5;wave(0)}else{run();requestAnimationFrame(wave)}
 })();
+
+
+// Hello Desk: animated light trails behind the product (night road, neon streaks)
+(function(){const c=$("#trails");if(!c)return;const x=c.getContext("2d");let W=0,H=0;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let vis=true;
+ const sz=()=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};sz();addEventListener("resize",sz);
+ const T=[{c:[0,177,210],y:.62,a:.18,f:1,w:1},{c:[119,255,170],y:.7,a:.22,f:1.3,w:.8},{c:[125,231,249],y:.55,a:.14,f:.8,w:.9},{c:[0,177,210],y:.8,a:.12,f:1.6,w:.7},{c:[51,204,120],y:.45,a:.2,f:1.1,w:.6}];
+ function pt(tr,u,t){const X=-0.1*W+u*1.2*W;const Y=H*(tr.y+tr.a*Math.sin(u*Math.PI*1.6*tr.f+t*.35*tr.f)+.08*Math.sin(u*7+t*.6))-u*H*.28;return[X,Y]}
+ function draw(now){const t=still?0:now/1000;x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
+  for(const tr of T){for(let k=0;k<7;k++){const off=(k-3)*3.2*tr.w;x.beginPath();for(let i=0;i<=80;i++){const [px,py]=pt(tr,i/80,t);i?x.lineTo(px,py+off):x.moveTo(px,py+off)}
+    const core=k===3;x.strokeStyle="rgba("+tr.c.join(",")+","+(core?.95:.16)+")";x.lineWidth=core?1.6:6;x.stroke()}
+   const u=((t*.12*tr.f)%1),[hx,hy]=pt(tr,u,t);const g=x.createRadialGradient(hx,hy,0,hx,hy,60);g.addColorStop(0,"rgba("+tr.c.join(",")+",.55)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(hx-60,hy-60,120,120)}
+  x.globalCompositeOperation="source-over";if(!still&&vis)requestAnimationFrame(draw)}
+ new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was&&!still)requestAnimationFrame(draw)}).observe(c);
+ requestAnimationFrame(draw)})();
 
 // industries
 function showInd(i){const g=IND[i];$$(".tab").forEach((t,k)=>t.setAttribute("aria-selected",k==i));
