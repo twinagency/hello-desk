@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello Desk · Every call, answered.</title>
+<meta name="description" content="Hello Desk is an AI receptionist that answers calls, replies to messages, books appointments and follows up with your customers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'8'%20fill%3D'%23635bff'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'17'%20fill%3D'white'%20text-anchor%3D'middle'%3EH%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2540;--slate:#425466;--soft:#697386;--blurple:#635bff;--blurple-d:#5145e5;--pale:#f6f9fc;--line:#e3e8ee;--cyan:#00d4ff;--pink:#ff80b5;--orange:#ffb15c;--green:#16a37a;
+--shadow:0 50px 100px -20px rgba(50,50,93,.25),0 30px 60px -30px rgba(0,0,0,.3);--shadow-s:0 13px 27px -5px rgba(50,50,93,.18),0 8px 16px -8px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}p{color:var(--slate)}
+.wrap{width:min(1120px,90%);margin:auto}
+.i{width:20px;height:20px;flex:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 18px 11px 20px;font-weight:600;font-size:15px;line-height:1;transition:background .15s,box-shadow .15s,transform .15s;white-space:nowrap}
+.btn .i{width:16px;height:16px;transition:transform .15s}.btn:hover .i.arw{transform:translateX(3px)}
+.btn-p{background:var(--blurple);color:#fff}.btn-p:hover{background:var(--navy)}
+.btn-s{background:#fff;color:var(--blurple);box-shadow:inset 0 0 0 1px var(--line)}.btn-s:hover{color:var(--navy)}
+.btn-d{background:var(--navy);color:#fff}.btn-d:hover{background:var(--blurple)}
+.link{color:var(--blurple);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0}.link .i{width:15px;height:15px}.link:hover{color:var(--navy)}
+.eyebrow{color:var(--blurple);font-weight:600;font-size:15px;margin-bottom:14px;display:block}
+.h2{font-size:clamp(32px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:600}
+.lead{font-size:18px;line-height:1.6;margin-top:18px;max-width:560px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{font-weight:700;font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blurple),#a960ee 55%,var(--pink));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}nav a:not(.btn):hover{color:var(--blurple)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 96px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.hero .wrap>div:first-child{padding-top:96px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--pale);color:var(--slate);border-radius:999px;padding:6px 12px 6px 8px;font-size:13px;font-weight:500;margin-bottom:22px}
+.pill b{background:var(--blurple);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.04em}
+h1{font-size:clamp(46px,6.6vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--blurple),#a960ee 45%,#ff6a88 80%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:19px;max-width:480px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.try{margin-top:26px;font-size:14px;color:var(--slate);max-width:500px;border-left:2px solid var(--blurple);padding:4px 0 4px 14px}.try b{color:var(--navy);font-weight:600}.try small{display:block;color:var(--soft);font-size:12.5px;margin-top:3px}
+.ribbon{position:absolute;z-index:0;left:0;right:0;top:0;height:760px;pointer-events:none}.ribbon canvas{display:block;width:100%;height:100%}
+/* hero product scene */
+.stage{position:relative;min-height:700px}
+.card{background:#fff;border-radius:14px;box-shadow:var(--shadow)}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--soft);letter-spacing:.02em}
+.console{position:absolute;left:0;top:64px;width:min(430px,100%);padding:0;overflow:hidden;box-shadow:0 0 0 1px rgba(10,37,64,.06),0 50px 100px -20px rgba(50,50,93,.28),0 30px 60px -30px rgba(0,0,0,.32)}
+.con-top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.avatar{position:relative;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ffd7a8,#ff9f6e);color:#7a3510;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.avatar i{position:absolute;inset:-5px;border-radius:50%;border:2px solid #635bff55;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
+.who strong{display:block;font-size:14.5px;font-weight:600}.who span{font-size:12.5px;color:var(--soft)}
+.con-top .right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.dot-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);font-weight:600}.dot-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #16a37a22;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #16a37a10}}
+.voice{display:block;width:100%;height:64px;background:linear-gradient(#fbfcfe,#fff)}
+.spk{display:flex;justify-content:space-between;padding:0 18px;margin-top:-2px}.spk span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#a3acb9;transition:color .3s}.spk span::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.spk span.on.a{color:var(--blurple)}.spk span.on.c{color:#e8710a}
+.tl{height:190px;padding:16px 18px 4px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+.ln{display:flex;gap:10px;font-size:13.5px;line-height:1.45;color:var(--navy);animation:lnin .35s ease both}.ln b{flex:none;width:64px;font-size:11px;font-weight:600;padding-top:2px;color:var(--blurple)}.ln.c b{color:#e8710a}.ln.c span{color:var(--slate)}
+.ln .cur{display:inline-block;width:2px;height:13px;background:var(--blurple);margin-left:2px;vertical-align:-2px;animation:blink .8s steps(2) infinite}
+@keyframes lnin{from{opacity:0;transform:translateY(6px)}}@keyframes blink{50%{opacity:0}}
+.con-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:#fbfcfe}
+.tagc{font-size:11.5px;color:var(--soft);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 8px}.tagc b{color:var(--navy);font-weight:600;transition:color .3s}.tagc b.wait{color:#a3acb9;font-weight:500}
+.con-foot .mono{margin-left:auto}
+.toast{position:absolute;right:-6px;top:0;width:296px;display:flex;gap:11px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:0 0 0 1px rgba(10,37,64,.06),0 18px 40px -12px rgba(50,50,93,.35);opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.3,1.2);z-index:3}
+.toast.show{opacity:1;transform:none}
+.tico{width:34px;height:34px;border-radius:9px;background:linear-gradient(#5ff777,#13c23a);color:#fff;display:grid;place-items:center;flex:none}.tico .i{width:18px;height:18px}
+.toast b{display:flex;justify-content:space-between;font-size:12px;font-weight:600}.toast b em{font-style:normal;font-weight:400;color:var(--soft)}.toast span{display:block;font-size:12.5px;line-height:1.4;color:var(--navy);margin-top:1px}
+.bookcard{position:absolute;right:-8px;top:404px;width:318px;padding:16px;z-index:2;box-shadow:0 0 0 1px rgba(10,37,64,.06),0 30px 60px -18px rgba(50,50,93,.3),0 18px 36px -18px rgba(0,0,0,.3)}
+.bk-top{display:flex;align-items:center;gap:10px}.bk-top .ic{width:34px;height:34px;border-radius:9px}.bk-top .ic .i{width:17px;height:17px}.bk-top b{display:block;font-size:14px;font-weight:600}.bk-top span{font-size:12px;color:var(--soft)}
+.pillst{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;background:#f1f3f6;color:var(--soft);transition:all .3s}.pillst.ok{background:#e3f8f0;color:#0e7c5c}
+.week{display:grid;grid-template-columns:22px repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 12px;font-size:10px;color:var(--soft)}
+.week .hd{text-align:center;font-weight:600;padding-bottom:2px}.week .hd.today{color:var(--blurple)}
+.week .hr{text-align:right;padding-right:2px;line-height:22px}
+.slot{height:22px;border-radius:4px;background:#f4f6f9}.slot.busy{background:repeating-linear-gradient(135deg,#e9edf3 0 4px,#f4f6f9 4px 8px)}
+.slot.new{background:linear-gradient(135deg,var(--blurple),#a960ee);color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center;transform:scale(.4);opacity:0;transition:all .5s cubic-bezier(.2,.9,.3,1.4)}.slot.new.in{transform:none;opacity:1;box-shadow:0 6px 14px -4px #635bffaa}
+.bk-row{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-top:1px solid var(--line)}.bk-row span{color:var(--soft)}.bk-row b{font-weight:600;text-align:right}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#a3acb9;padding:5px 0;transition:color .3s}.chk i{width:18px;height:18px;border-radius:50%;border:1.5px solid #d5dbe3;display:grid;place-items:center;transition:all .3s;flex:none}.chk i svg{width:11px;height:11px;opacity:0;transition:opacity .3s}
+.chk.on{color:var(--navy)}.chk.on i{background:var(--green);border-color:var(--green);color:#fff}.chk.on i svg{opacity:1}
+/* sample records */
+.pale{background:var(--pale)}
+.sec{padding:110px 0}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.records{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:44px auto 34px;max-width:900px;text-align:left}
+.rec{padding:26px;background:#fff;border-radius:14px;box-shadow:var(--shadow-s);transition:transform .2s,box-shadow .2s}.rec:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.rec-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center}.ic.g{background:#e3f8f0;color:var(--green)}.ic.o{background:#fff1e3;color:#d97a1c}.ic.b{background:#efeeff;color:var(--blurple)}
+.tag{font-size:12px;color:var(--soft);font-weight:500}
+.rec h3{font-size:20px;font-weight:600;letter-spacing:-.01em}.rec p{margin:8px 0 4px;font-size:16px;color:var(--navy)}.rec small{display:block;color:var(--soft);font-size:14px;margin-bottom:16px}
+/* features */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.flist{display:grid;gap:12px}
+.feat{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:15px 18px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.feat:hover{box-shadow:var(--shadow-s);transform:translateX(4px)}
+.feat .ic{width:38px;height:38px}.feat strong{display:block;font-size:15.5px;font-weight:600}.feat span{font-size:13.5px;color:var(--soft)}
+.feat .tick{margin-left:auto;color:var(--green);width:26px;height:26px;border-radius:50%;background:#e3f8f0;display:grid;place-items:center}.feat .tick .i{width:14px;height:14px}
+/* example call */
+.callbox{margin-top:46px;display:grid;grid-template-columns:1.45fr 1fr;gap:0;overflow:hidden}
+.cb-main{padding:26px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.cb-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cb-head strong{font-size:16px}
+.chip{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--blurple);background:#efeeff;border-radius:999px;padding:4px 9px}
+.cb-head .t{margin-left:auto;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.cb-sub{font-size:13px;color:var(--soft);margin-top:3px}
+.speaker{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--blurple);margin-top:30px}.speaker.caller{color:#d97a1c}
+.speaker i{width:24px;height:24px;border-radius:50%;background:currentColor;display:grid;place-items:center}.speaker i svg{color:#fff;width:13px;height:13px}
+.line-now{font-size:clamp(19px,2vw,23px);line-height:1.4;letter-spacing:-.01em;font-weight:500;margin-top:10px;min-height:96px;color:var(--navy)}
+.player{margin-top:auto;padding-top:20px}
+.track{position:relative;height:6px;border-radius:6px;background:var(--line);cursor:pointer}.track b{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--blurple),#a960ee)}
+.ctrls{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:16px}
+.ctrls button{background:none;border:0;color:var(--slate);font-size:13px;font-weight:600}.ctrls button:hover{color:var(--blurple)}
+.ctrls .playbtn{width:52px;height:52px;border-radius:50%;background:var(--blurple);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px #635bff99}.ctrls .playbtn:hover{background:var(--navy);color:#fff}
+.cb-side{padding:26px 24px;background:var(--pale)}
+.cap{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--blurple)}
+.cb-side h3{font-size:19px;font-weight:600;margin:6px 0 14px}
+.field{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.field .ic{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--soft)}.field .ic .i{width:15px;height:15px}
+.field span{color:var(--soft)}.field b{margin-left:auto;font-weight:600;text-align:right;transition:color .3s}.field b.wait{color:#a3acb9;font-weight:500}
+.field.got .ic{background:#efeeff;color:var(--blurple)}
+.status{margin-top:16px;padding:14px;border-radius:12px;background:#fff;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;box-shadow:0 0 0 1px var(--line);transition:all .3s}
+.status strong{display:block;font-size:14px}.status span{color:var(--soft)}
+.status.done{box-shadow:0 0 0 1px #9be3c9;background:#f1fbf7}.status.done .ic{background:#e3f8f0;color:var(--green)}
+details.tx{margin-top:22px}details.tx summary{cursor:pointer;font-weight:600;color:var(--blurple);font-size:15px;list-style:none;display:inline-flex;align-items:center;gap:6px}
+details.tx summary::before{content:"";width:0;height:0;border:5px solid transparent;border-left:7px solid currentColor;transition:transform .2s;margin-right:2px}details.tx[open] summary::before{transform:rotate(90deg) translateX(2px)}
+.txlist{margin-top:16px;display:grid;gap:10px;max-width:760px}.txlist p{font-size:15px;color:var(--navy)}.txlist p b{display:inline-block;min-width:118px;color:var(--blurple);font-weight:600}.txlist p.c b{color:#d97a1c}
+/* dark globe */
+.dark{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.dark p{color:#adbdcc}.dark .eyebrow{color:#80e9ff}
+.dark .split{min-height:440px}
+#globe{width:100%;max-width:520px;aspect-ratio:1;display:block;margin-left:auto}
+.stats{display:flex;gap:40px;margin-top:34px}.stats div{border-left:1px solid #80e9ff;padding-left:14px}.stats b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;color:#fff}.stats span{font-size:14px;color:#adbdcc}
+/* integrations */
+.hub{position:relative;max-width:460px;aspect-ratio:1.15;margin-left:auto;width:100%}
+.hub svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.node .ball{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:var(--shadow-s);display:grid;place-items:center;color:var(--blurple)}
+.node.mid .ball{width:104px;height:104px;background:linear-gradient(135deg,var(--blurple),#a960ee);color:#fff;font-size:15px;text-align:center;line-height:1.15;padding:10px;box-shadow:0 20px 40px -12px #635bffaa}
+/* industries */
+.ind{display:grid;grid-template-columns:320px 1fr;gap:34px;margin-top:46px;align-items:start}
+.tabs{display:grid;gap:8px}
+.tab{text-align:left;padding:14px 16px;border-radius:10px;background:#fff;border:0;box-shadow:0 0 0 1px var(--line);font-size:15px;font-weight:500;color:var(--slate);transition:all .15s}
+.tab:hover{color:var(--navy)}.tab[aria-selected=true]{box-shadow:0 0 0 2px var(--blurple);color:var(--navy);font-weight:600}
+.ind-card{overflow:hidden}.ind-card img{width:100%;aspect-ratio:16/8.2;object-fit:cover;display:block}
+.ind-body{padding:26px 28px 30px}.ind-body .m{font-size:13.5px;color:var(--blurple);font-weight:600}.ind-body h3{font-size:24px;font-weight:600;letter-spacing:-.015em;margin:8px 0 16px}
+.ind-body ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}.ind-body li{display:flex;gap:10px;color:var(--slate);font-size:15.5px}.ind-body li .i{color:var(--blurple);width:18px;height:18px;margin-top:3px}
+/* faq */
+.faq{margin-top:40px;max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:17px;font-weight:500}.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--blurple);display:grid;place-items:center;flex:none;font-style:normal;font-size:18px;transition:transform .2s}
+.faq details[open] summary i{transform:rotate(45deg);background:#efeeff}
+.faq details p{padding:0 50px 22px 0;font-size:16px;line-height:1.65}
+/* final cta */
+.final{position:relative;overflow:hidden;text-align:center;padding:120px 0}
+.final .mesh2{position:absolute;inset:0;background:radial-gradient(35% 60% at 15% 100%,#a960ee44,transparent 70%),radial-gradient(35% 60% at 85% 0,#00d4ff40,transparent 70%),radial-gradient(30% 50% at 60% 100%,#ff80b540,transparent 70%)}
+.final .wrap{position:relative}.final .lead{margin-left:auto;margin-right:auto}footer .brand{color:var(--navy)}.final .cta-row{justify-content:center}.final small{display:block;color:var(--soft);margin-top:16px;font-size:13px}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--soft)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.foot nav{gap:22px;font-size:14px;color:var(--slate)}
+/* demo dashboard */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,37,64,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex;animation:fade .2s}@keyframes fade{from{opacity:0}}
+.dash{width:min(1040px,100%);height:min(660px,100%);display:grid;grid-template-columns:210px 1fr;overflow:hidden;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.dside{background:var(--navy);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.dside .brand{font-size:17px;margin:0 6px 20px}.dside .mark{width:24px;height:24px;font-size:13px}
+.dtab{display:flex;align-items:center;gap:10px;background:none;border:0;color:#adbdcc;padding:10px;border-radius:8px;font-size:14px;font-weight:500;text-align:left}.dtab .i{width:17px;height:17px}
+.dtab:hover{color:#fff}.dtab.on{background:#ffffff14;color:#fff}
+.dtab em{margin-left:auto;font-style:normal;font-size:11px;background:#635bff;border-radius:999px;padding:1px 7px;color:#fff}
+.dside small{margin-top:auto;color:#7a8ba0;font-size:12px;padding:0 8px;line-height:1.4}
+.dmain{display:grid;grid-template-rows:auto 1fr;min-width:0}
+.dtop{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+.dtop h3{font-size:18px;font-weight:600}.dtop .tag{background:#fff1e3;color:#b0611a;border-radius:999px;padding:3px 10px;font-weight:600}
+.close{background:var(--pale);border:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--slate)}.close:hover{color:var(--navy)}
+.dbody{display:grid;grid-template-columns:1fr 1.1fr;min-height:0}
+.dlist{overflow:auto;border-right:1px solid var(--line)}
+.drow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 20px}.drow:hover{background:var(--pale)}.drow.on{background:#f3f2ff;box-shadow:inset 3px 0 var(--blurple)}
+.drow .ic{width:36px;height:36px;border-radius:50%}.drow strong{display:block;font-size:14.5px;font-weight:600}.drow span{font-size:13px;color:var(--soft)}
+.drow .st{margin-left:auto;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st.g{background:#e3f8f0;color:#0e7c5c}.st.o{background:#fff1e3;color:#b0611a}.st.b{background:#efeeff;color:var(--blurple)}
+.ddetail{padding:24px 26px;overflow:auto}
+.ddetail h4{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:10px 0 4px}.ddetail .meta{font-size:13.5px;color:var(--soft)}
+.dblock{margin-top:20px;border-radius:12px;background:var(--pale);padding:16px}.dblock b{display:block;font-size:12px;letter-spacing:.06em;color:var(--blurple);margin-bottom:6px;font-weight:700}.dblock p{font-size:14.5px;color:var(--navy)}
+.dblock.next{background:#fff;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:900px){
+ nav a:not(.btn){display:none}
+ .hero{padding:36px 0 70px}.hero .wrap{grid-template-columns:1fr}
+ .stage{min-height:0;margin-top:44px;display:flex;flex-direction:column;gap:14px}.console,.bookcard,.toast{position:relative;left:auto;right:auto;top:auto;width:100%}.bookcard{width:94%;margin:-18px 0 0 auto}.toast{position:absolute;top:-22px;left:3%;right:3%;width:auto}.con-foot .mono{display:none}.tl{height:236px}.hero .wrap>div:first-child{padding-top:0}
+ .h2 br{display:none}
+ .split,.ind{grid-template-columns:1fr;gap:40px}
+ .records{grid-template-columns:1fr}
+ .callbox{grid-template-columns:1fr}.cb-main{border-right:0;border-bottom:1px solid var(--line)}
+ .sec{padding:80px 0}.stats{gap:22px;flex-wrap:wrap}
+ .tabs{grid-template-columns:1fr 1fr}
+ .hub{margin:auto}#globe{margin:auto}
+ .dash{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%}
+ .dside{flex-direction:row;overflow:auto;padding:10px;gap:6px;align-items:center}.dside .brand,.dside small{display:none}.dtab{white-space:nowrap}
+ .dbody{grid-template-columns:1fr;grid-template-rows:auto 1fr}.dlist{max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}
+ .modal{padding:0}.dash{border-radius:0}
+ .faq details p{padding-right:0}
+}
+.short{display:none}
+@media (max-width:520px){.long{display:none}.short{display:inline}.btn{padding:11px 16px}.bar .btn{font-size:14px;padding:9px 14px}.try{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header id="top"><div class="wrap bar">
+ <a class="brand" href="#top">Hello Desk</a>
+ <nav><a href="#how">How it works</a><a href="#industries">Industries</a><a href="#dashboard">Dashboard</a><a href="#faq">FAQ</a>
+ <button class="btn btn-p" data-demo="calls"><span class="long">View demo dashboard</span><span class="short">View demo</span> <svg class="i arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="ribbon" aria-hidden="true"><canvas id="ribbon"></canvas></div><div class="wrap">
+ <div>
+  <span class="pill"><b>NEW</b> Your AI receptionist, ready 24/7</span>
+  <h1>Every call, <span class="grad">answered.</span></h1>
+  <p class="lead">Never miss another customer enquiry. Your AI receptionist answers calls, replies to messages, books appointments and follows up with your customers.</p>
+  <div class="cta-row"><a class="btn btn-p" href="#how" data-play><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Hear it in action</a><button class="btn btn-s" data-demo="calls">View demo dashboard <svg class="i arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <p class="try"><b>Try asking:</b> “I’d like to book an appointment next Thursday.”<small>Explore a sample conversation and dashboard. Please use made-up details.</small></p>
+ </div>
+ <div class="stage" role="img" aria-label="Example: Hello Desk answers a call, books it into the calendar and texts a confirmation">
+  <div class="toast" id="toast"><span class="tico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Messages<em>now</em></b><span>Hi Sarah, you’re booked for a deep clean on Thu 17 Dec at 2:15 pm. Reply C to change.</span></div></div>
+  <div class="card console">
+   <div class="con-top"><span class="avatar">SC<i></i></span><div class="who"><strong>Incoming call</strong><span>+61 2 5550 0114 · Sydney</span></div><div class="right"><span class="dot-live">Live</span><span class="mono" id="clock">00:00</span></div></div>
+   <canvas class="voice" id="voice"></canvas>
+   <div class="spk"><span class="c" id="spk-c">Caller</span><span class="a" id="spk-a">Hello Desk</span></div>
+   <div class="tl" id="tl"></div>
+   <div class="con-foot"><span class="tagc">Intent <b class="wait" id="intent">Listening…</b></span><span class="tagc">Caller <b class="wait" id="cname">Unknown</b></span><span class="mono">HD · 44.1 kHz</span></div>
+  </div>
+  <div class="card bookcard">
+   <div class="bk-top"><span class="ic b"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>New booking</b><span>Bright Smile Dental</span></div><span class="pillst" id="bkst">Holding slot</span></div>
+   <div class="week" id="week"></div>
+   <div class="bk-row"><span>Deep clean</span><b>Thu 17 Dec · 2:15 pm</b></div>
+   <div class="chk" id="chk1"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Added to Google Calendar</div>
+   <div class="chk" id="chk2"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Confirmation text sent to Sarah</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec pale center" id="dashboard"><div class="wrap">
+ <h2 class="h2">Every call, booking and next step. In one place.</h2>
+ <p class="lead">Review calls, bookings and receptionist activity in one place.</p>
+ <div class="records">
+  <div class="rec"><div class="rec-top"><span class="ic g"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="tag">Sample records</span></div>
+   <h3>Appointment booked</h3><p>Sarah is booked for Thursday at 2:15 pm.</p><small>Next step: appointment confirmation sent.</small>
+   <button class="link" data-demo="bookings" data-record="sarah">View sample record <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="rec"><div class="rec-top"><span class="ic o"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span class="tag">Sample records</span></div>
+   <h3>Callback needed</h3><p>Jess asked about availability for a consultation.</p><small>Next step: check availability and call Jess back.</small>
+   <button class="link" data-demo="followups" data-record="jess">View sample record <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+ </div>
+ <button class="btn btn-d" data-demo="calls">View demo dashboard <svg class="i arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+ <div><h2 class="h2">Your reception, taken care of.</h2><p class="lead">Hello Desk takes care of the day-to-day reception tasks, making life easier for you and your team.</p></div>
+ <div class="flist"><div class="feat"><span class="ic b"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><div><strong>Answers every call</strong><span>Captures incoming enquiries</span></div><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="feat"><span class="ic o"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><strong>Books appointments</strong><span>Finds suitable appointment times</span></div><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="feat"><span class="ic b"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><strong>Replies to messages</strong><span>Handles customer messages</span></div><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="feat"><span class="ic o"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><strong>Sends follow-ups</strong><span>Prepares follow-up reminders</span></div><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="feat"><span class="ic b"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><div><strong>Logs every note</strong><span>Records conversation details</span></div><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="feat"><span class="ic o"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></span><div><strong>Updates your systems</strong><span>Keeps connected tools current</span></div><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div></div>
+</div></section>
+
+<section class="sec pale" id="how"><div class="wrap">
+ <span class="eyebrow">Example call. Real-world outcome.</span>
+ <h2 class="h2">From first hello to booked.</h2>
+ <p class="lead">Follow one example conversation as a new patient enquiry becomes a confirmed appointment.</p>
+ <div class="card callbox">
+  <div class="cb-main">
+   <div class="cb-head"><strong>Bright Smile Dental</strong><span class="chip">EXAMPLE CALL</span><span class="t" id="time">0:00 / 1:16</span></div>
+   <div class="cb-sub">Hello Desk receptionist · New patient booking</div>
+   <div class="speaker" id="who"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></i>Hello Desk</div>
+   <p class="line-now" id="line">Thanks for calling Bright Smile Dental. How can I help you today?</p>
+   <div class="player">
+    <div class="track" id="track"><b id="fill"></b></div>
+    <div class="ctrls"><button id="back" aria-label="Back 10 seconds">−10s</button><button class="playbtn" id="play" aria-label="Play example call"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg></button><button id="fwd" aria-label="Forward 10 seconds">+10s</button></div>
+   </div>
+   <audio id="audio" src="assets/example-call.mp3" preload="metadata"></audio>
+  </div>
+  <div class="cb-side">
+   <span class="cap">CAPTURED AS THEY SPEAK</span><h3>Booking details</h3>
+   <div class="field" id="f-customer"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Customer</span><b class="wait">Listening…</b></div>
+   <div class="field" id="f-service"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span>Service</span><b class="wait">Listening…</b></div>
+   <div class="field" id="f-time"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>Time</span><b class="wait">Listening…</b></div>
+   <div class="status" id="status"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><strong>Waiting for confirmation</strong><span>Ready for the calendar and customer confirmation</span></div></div>
+  </div>
+ </div>
+ <details class="tx"><summary>Read the full transcript</summary><div class="txlist"><p class=""><b>Hello Desk</b>Thanks for calling Bright Smile Dental. How can I help you today?</p><p class="c"><b>Caller</b>Hey, do you guys accept new patients?</p><p class=""><b>Hello Desk</b>Yes, we do accept new patients. Would you like to book your first appointment with us, or is there something specific you'd like to know first?</p><p class="c"><b>Caller</b>Yeah, I just want to book a normal checkup.</p><p class=""><b>Hello Desk</b>No problem. We can book you in for a standard checkup and clean. Can I get your full name please?</p><p class="c"><b>Caller</b>Jack Smith.</p><p class=""><b>Hello Desk</b>Thanks, Jack.</p><p class=""><b>Hello Desk</b>You mentioned this is your first visit with us, so we'll book you as a new patient.</p><p class=""><b>Hello Desk</b>When would you like to come in? We have availability this week. Would you prefer a morning or afternoon?</p><p class="c"><b>Caller</b>I want a morning one. Can you do Wednesday, 10 a.m.?</p><p class=""><b>Hello Desk</b>Yes, we have a 10 a.m. slot available on Wednesday, the 9th of September. I'll book you in for a new patient checkup and clean then.</p><p class="c"><b>Caller</b>No, thank you. That's great.</p><p class=""><b>Hello Desk</b>You're all booked in, Jack. Wednesday, the 9th of September at 10 a.m. for your new patient checkup. We'll see you then.</p></div></details>
+</div></section>
+
+<section class="sec dark"><div class="wrap split">
+ <div><span class="eyebrow">Always available</span><h2 class="h2">A world that never stops calling.</h2><p class="lead">Answer enquiries and book after-hours appointments wherever business finds you.</p>
+  <div class="stats"><div><b>24/7</b><span>Every call answered</span></div><div><b>Nights</b><span>and weekends covered</span></div><div><b>Instant</b><span>pick-up, every time</span></div></div></div>
+ <canvas id="globe" aria-hidden="true"></canvas>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+ <div><h2 class="h2">Connect with the <span class="grad">tools you already use</span></h2><p class="lead">Keep customer details and bookings moving between the tools your team relies on.</p></div>
+ <div class="hub" aria-label="Hello Desk connects with ServiceM8, Xero and Google Calendar">
+  <svg class="lines" viewBox="0 0 460 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#635bff"/><stop offset="1" stop-color="#a960ee"/></linearGradient></defs>
+   <path id="p1" d="M90 80 L230 200" stroke="url(#lg)" stroke-width="2" stroke-dasharray="4 6" fill="none"/><path id="p2" d="M370 80 L230 200" stroke="url(#lg)" stroke-width="2" stroke-dasharray="4 6" fill="none"/><path id="p3" d="M230 340 L230 200" stroke="url(#lg)" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+   <circle r="4.5" fill="#635bff"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+   <circle r="4.5" fill="#a960ee"><animateMotion dur="3.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath href="#p2"/></animateMotion></circle>
+   <circle r="4.5" fill="#635bff"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle></svg>
+  <div class="node" style="left:19.5%;top:20%"><span class="ball"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>ServiceM8</div>
+  <div class="node" style="left:80.5%;top:20%"><span class="ball"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Xero</div>
+  <div class="node mid" style="left:50%;top:50%"><span class="ball">Hello Desk</span></div>
+  <div class="node" style="left:50%;top:85%"><span class="ball"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Google Calendar</div>
+ </div>
+</div></section>
+
+<section class="sec pale" id="industries"><div class="wrap">
+ <span class="eyebrow">Industries</span>
+ <h2 class="h2">Tailored AI-powered solutions<br>for every service industry.</h2>
+ <p class="lead">Purpose-built for the businesses that live or die by every call answered.</p>
+ <div class="ind">
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-ind="0">Health &amp; care</button><button class="tab" role="tab" aria-selected="false" data-ind="1">Beauty &amp; wellness</button><button class="tab" role="tab" aria-selected="false" data-ind="2">Trades &amp; services</button><button class="tab" role="tab" aria-selected="false" data-ind="3">Property</button><button class="tab" role="tab" aria-selected="false" data-ind="4">Hospitality</button><button class="tab" role="tab" aria-selected="false" data-ind="5">Professional services</button></div>
+  <div class="card ind-card" id="indcard"></div>
+ </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+ <span class="eyebrow">FAQ</span><h2 class="h2">Frequently asked questions</h2>
+ <p class="lead">Quick answers to the things people ask most about how Hello Desk works.</p>
+ <div class="faq"><details><summary>How does Hello Desk handle incoming calls?<i>+</i></summary><p>You choose the flow. Hello Desk can ring your phone first and only step in if you miss the call, or it can pick up instantly on every call. Either way, every caller gets a prompt, professional response, whether you're free or not.</p></details><details><summary>Does Hello Desk work after hours and on weekends?<i>+</i></summary><p>Yes. Hello Desk can handle calls after hours and on weekends, following the availability and call-handling rules configured for your business.</p></details><details><summary>What happens if Hello Desk can't answer a customer's question?<i>+</i></summary><p>When a question needs your team, Hello Desk can capture the enquiry for review. You can update its knowledge base to help it handle similar questions in future.</p></details><details><summary>How does Hello Desk know what to say to my customers?<i>+</i></summary><p>Hello Desk uses the business information and call instructions you provide. You can review conversations and refine its knowledge base and responses over time.</p></details><details><summary>Can Hello Desk handle different types of businesses?<i>+</i></summary><p>Yes. Hello Desk is built for any service-based business, trades, medical, legal, finance, automotive, health and wellness, hospitality and more. It adapts to your services with responses tailored to how you actually work.</p></details><details><summary>Can Hello Desk handle multiple calls at once?<i>+</i></summary><p>Hello Desk can handle simultaneous calls, subject to the capacity configured for your account. We can help you choose a setup suited to your expected call volume.</p></details></div>
+</div></section>
+
+<section class="final pale"><div class="mesh2" aria-hidden="true"></div><div class="wrap">
+ <h2 class="h2">Hear what Hello Desk can do for your business.</h2>
+ <p class="lead">Hear an example conversation, or explore the dashboard with sample data.</p>
+ <div class="cta-row"><a class="btn btn-p" href="#how" data-play><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Hear it in action</a><button class="btn btn-s" data-demo="calls">View demo dashboard <svg class="i arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+ <small>The demo dashboard shows sample data only.</small>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+ <div><a class="brand" href="#top">Hello Desk</a><p style="margin-top:8px;font-size:14px">AI reception for service businesses.</p></div>
+ <nav><a href="#how">How it works</a><a href="#industries">Industries</a><a href="#dashboard">Dashboard</a><a href="#faq">FAQ</a></nav>
+ <span>© 2026 Hello Desk</span>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Demo dashboard">
+ <div class="dash">
+  <aside class="dside"><span class="brand">Hello Desk</span>
+   <button class="dtab" data-tab="calls"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Calls<em>4</em></button>
+   <button class="dtab" data-tab="bookings"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Bookings<em>2</em></button>
+   <button class="dtab" data-tab="followups"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Follow-ups<em>1</em></button>
+   <small>Demo dashboard. Sample data only.</small></aside>
+  <div class="dmain"><div class="dtop"><h3 id="dtitle">Calls</h3><div style="display:flex;gap:10px;align-items:center"><span class="tag">Sample data</span><button class="close" id="close" aria-label="Close demo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+   <div class="dbody"><div class="dlist" id="dlist"></div><div class="ddetail" id="ddetail"></div></div></div>
+ </div>
+</div>
+
+<script>
+const NAME="Hello Desk";
+const IND=[{"id":"health","name":"Health & care","img":"healthcare.jpg","heading":"AI reception for clinics and dental practices","members":["Medical & Healthcare Clinics","Dental Practices"],"benefits":["Answers patient calls and common enquiries so reception workload drops","Books and confirms appointments straight into the day's schedule","Captures new patient enquiries for your team to follow up"]},{"id":"beauty","name":"Beauty & wellness","img":"salon.jpg","heading":"AI reception for salons, studios and gyms","members":["Beauty Salons & Spas","Hairdressers & Barbers","Fitness Studios & Gyms"],"benefits":["Answers service, pricing and availability questions instantly","Books appointments, classes and consultations around the clock","Takes cancellation requests and passes them on so clients always get a reply"]},{"id":"trades","name":"Trades & services","img":"trades.jpg","heading":"AI reception for trades and service businesses","members":["Trades & Home Services","Plumbing, Electrical & HVAC","Automotive Workshops"],"benefits":["Answers calls and urgent enquiries while you are on the tools","Books jobs and vehicle services into your schedule","Qualifies leads and passes them to you so work does not slip"]},{"id":"property","name":"Property","img":"realestate.jpg","heading":"AI reception for agencies and property managers","members":["Real Estate Agencies","Property Management"],"benefits":["Qualifies buyer, tenant and owner enquiries as they come in","Books inspections and maintenance visits without phone tag","Captures every new lead and passes it to your team"]},{"id":"hospitality","name":"Hospitality","img":"hotel.jpg","heading":"AI reception for hotels, restaurants and cafes","members":["Hotels & Accommodation","Restaurants & Cafés"],"benefits":["Answers guest enquiries about menus, rooms and opening hours","Takes reservations and notes booking changes for your team","Answers every guest call, even when the front desk is busy"]},{"id":"professional","name":"Professional services","img":"law.jpg","heading":"AI reception for firms and consultancies","members":["Law Firms","Accounting Firms","Professional Services"],"benefits":["Gives every new enquiry a professional first response","Schedules consultations and client appointments","Collects details for your team to follow up during your busiest periods"]}];
+const TX=[[0,4,"agent","Thanks for calling Bright Smile Dental. How can I help you today?"],[4,9.73,"caller","Hey, do you guys accept new patients?"],[9.73,17.73,"agent","Yes, we do accept new patients. Would you like to book your first appointment with us, or is there something specific you'd like to know first?"],[17.73,20.73,"caller","Yeah, I just want to book a normal checkup."],[20.73,27.58,"agent","No problem. We can book you in for a standard checkup and clean. Can I get your full name please?"],[27.58,32.57,"caller","Jack Smith."],[32.57,34.57,"agent","Thanks, Jack."],[34.57,42.65,"agent","You mentioned this is your first visit with us, so we'll book you as a new patient."],[42.65,52.65,"agent","When would you like to come in? We have availability this week. Would you prefer a morning or afternoon?"],[52.65,56.65,"caller","I want a morning one. Can you do Wednesday, 10 a.m.?"],[56.65,68.73,"agent","Yes, we have a 10 a.m. slot available on Wednesday, the 9th of September. I'll book you in for a new patient checkup and clean then."],[68.73,70.73,"caller","No, thank you. That's great."],[70.73,999,"agent","You're all booked in, Jack. Wednesday, the 9th of September at 10 a.m. for your new patient checkup. We'll see you then."]];
+const ICON={"check":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>","phone":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z\"/></svg>","cal":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>","clock":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>","play":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4v16l13-8z\" fill=\"currentColor\" stroke=\"none\"/></svg>","pause":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4h4v16H7zM13 4h4v16h-4z\" fill=\"currentColor\" stroke=\"none\"/></svg>"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener("scroll",()=>$("header").classList.toggle("scrolled",scrollY>8),{passive:true});
+
+// hero ribbon: same drawing as answeredai.co (Twin's HeroRibbonCanvas)
+(function(){const canvas=$("#ribbon");if(!canvas)return;const ctx=canvas.getContext("2d",{alpha:true});
+ const COOL=[[0,"#bcc6ff"],[.12,"#b8bcfe"],[.3,"#bcb0fd"],[.48,"#cba4f7"],[.68,"#eb96ef"],[1,"#ff8bee"]];
+ const WARM=[[0,"rgba(255,150,40,0)"],[.1,"rgba(255,150,40,0.55)"],[.22,"rgba(255,148,32,1)"],[.6,"rgba(255,137,28,1)"],[1,"rgba(255,150,44,1)"]];
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let raf=0,W=0,H=0,start=performance.now(),visible=true;
+ const resize=()=>{const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
+ const grad=(f,t,stops)=>{const g=ctx.createLinearGradient(f.x,f.y,t.x,t.y);for(const [o,c] of stops)g.addColorStop(o,c);return g};
+ const sweep=(origin,slope,span,stops,bow)=>{const len=Math.hypot(slope,1),d={x:slope/len,y:1/len},n={x:1/len,y:-slope/len},far=(W+H)*2;ctx.beginPath();
+  for(let i=0;i<=24;i++){const t=i/24,s=-H*.4+t*far,b=bow*Math.sin(Math.PI*t),px=origin.x+d.x*s+n.x*b,py=origin.y+d.y*s+n.y*b;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}
+  const tail={x:origin.x+d.x*(far-H*.4),y:origin.y+d.y*(far-H*.4)};ctx.lineTo(tail.x+n.x*far,tail.y+n.y*far);ctx.lineTo(origin.x-d.x*H*.4+n.x*far,origin.y-d.y*H*.4+n.y*far);ctx.closePath();
+  ctx.fillStyle=grad(origin,{x:origin.x+n.x*span,y:origin.y+n.y*span},stops);ctx.fill();return{d,n}};
+ const strands=(slope,t)=>{const len=Math.hypot(slope,1),d={x:slope/len,y:1/len},n={x:1/len,y:-slope/len},reach=(W+H)*1.4,gap=3.1,count=Math.round(reach/gap);
+  ctx.save();ctx.globalCompositeOperation="source-atop";ctx.lineWidth=1.6;
+  for(let i=0;i<count;i++){const off=i*gap-H*.6,seed=(i*12.9898)%1,wob=Math.sin(t*.00045+i*.11)*3.2+Math.sin(t*.00019+i*.037)*5+Math.sin(t*.00031+i*.006)*2.4,o=off+wob;
+   const ax=n.x*o-d.x*H,ay=n.y*o-d.y*H,bx=n.x*o+d.x*reach,by=n.y*o+d.y*reach,base=.035+(((i*7919)%100)/100)*.055,a=base*(1+.75*Math.sin(t*.0006-i*.05));
+   ctx.strokeStyle=seed>.5?`rgba(255,255,255,${a})`:`rgba(70,30,90,${a*.55})`;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke()}ctx.restore()};
+ const draw=now=>{const t=reduced?0:now-start;ctx.clearRect(0,0,W,H);const virtual=W<=640?W:Math.max(520,W*.55),ox=W-virtual;
+  const drift=Math.sin(t*.00016)*virtual*.035+Math.sin(t*.00009+2.1)*virtual*.022,tilt=Math.sin(t*.00012+.7)*.055+Math.sin(t*.00021)*.03,bowFlex=1+.55*Math.sin(t*.00018+1.2);
+  const origin={x:ox+virtual*.213+drift,y:0};const {d}=sweep(origin,.72+tilt,virtual*.62,COOL,virtual*.018*bowFlex);
+  const pulse=.5+.5*Math.sin(t*.0004),pulse2=.5+.5*Math.sin(t*.00027+1.7);
+  ctx.save();ctx.globalCompositeOperation="source-atop";const run=H*(1.15+.05*pulse),pink=ctx.createLinearGradient(origin.x,origin.y,origin.x+d.x*run,origin.y+d.y*run);
+  pink.addColorStop(0,"rgba(255,139,238,0)");pink.addColorStop(.28,`rgba(255,139,238,${.36+.06*pulse2})`);pink.addColorStop(.55,`rgba(255,139,238,${.78+.06*pulse})`);pink.addColorStop(.8,"rgba(255,136,236,1)");pink.addColorStop(1,"rgba(255,136,236,1)");
+  ctx.fillStyle=pink;ctx.fillRect(0,0,W,H);ctx.restore();
+  sweep({x:ox+virtual*.53+drift*.7,y:0},.9+tilt*.8,virtual*(.255+.012*pulse2),WARM,virtual*.012*bowFlex);strands(.78+tilt,t);
+  raf=!reduced&&visible&&!document.hidden?requestAnimationFrame(draw):0};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!reduced)kick()});
+ resize();raf=requestAnimationFrame(draw);io.observe(canvas);addEventListener("resize",()=>{resize();if(reduced)kick()});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&visible&&!reduced)kick()});
+})();
+
+// hero scene: a call is answered, booked into the calendar, and confirmed by text
+(function(){const tl=$("#tl");if(!tl)return;
+ const SAY=[["c","Hi, I’d like to book a deep clean for next Thursday, if you have anything?"],["a","Of course. On Thursday I have 10:30 am or 2:15 pm. Which suits you better?"],["c","Two-fifteen is perfect. It’s Sarah Chen."],["a","Thanks Sarah, you’re booked for 2:15 on Thursday. I’ll text you a confirmation now."]];
+ const days=["Mon","Tue","Wed","Thu","Fri"],hrs=["9","11","1","2","4"],busy=new Set(["0-0","0-3","1-1","1-2","2-0","2-4","3-0","3-1","4-2","4-3","1-4","3-4"]);
+ let wk='<span></span>'+days.map((d,i)=>`<span class="hd${i===3?" today":""}">${d} ${14+i}</span>`).join("");
+ hrs.forEach((h,r)=>{wk+=`<span class="hr">${h}</span>`;days.forEach((_,c)=>{wk+=r===3&&c===3?'<span class="slot new" id="newslot">2:15</span>':`<span class="slot${busy.has(c+"-"+r)?" busy":""}"></span>`})});
+ $("#week").innerHTML=wk;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let speaking=null,t0=performance.now(),timers=[];
+ const at=(ms,f)=>timers.push(setTimeout(f,ms));
+ const set=(id,v)=>{const b=$(id);b.textContent=v;b.classList.remove("wait")};
+ function line(who,text,dur){const el=document.createElement("div");el.className="ln "+who;el.innerHTML='<b>'+(who==="a"?NAME:"Caller")+'</b><span></span>';tl.appendChild(el);
+  const sp=el.lastChild,cur=document.createElement("i");cur.className="cur";sp.appendChild(cur);let k=0;speaking=who;$("#spk-a").classList.toggle("on",who==="a");$("#spk-c").classList.toggle("on",who==="c");
+  const step=Math.max(14,dur/text.length),ts=performance.now();const iv=setInterval(()=>{k=Math.min(text.length,Math.floor((performance.now()-ts)/step)+1);sp.textContent=text.slice(0,k);if(k<text.length)sp.appendChild(cur);else{clearInterval(iv);speaking=null;$("#spk-a").classList.remove("on");$("#spk-c").classList.remove("on")}},step);timers.push(iv)}
+ function finalState(){tl.innerHTML=SAY.map(([w,t])=>'<div class="ln '+w+'"><b>'+(w==="a"?NAME:"Caller")+'</b><span>'+t+'</span></div>').join("");set("#intent","New booking");set("#cname","Sarah Chen");$("#newslot").classList.add("in");$("#bkst").textContent="Confirmed";$("#bkst").classList.add("ok");$("#chk1").classList.add("on");$("#chk2").classList.add("on");$("#toast").classList.add("show");$("#clock").textContent="00:38"}
+ function run(){timers.forEach(clearTimeout);timers=[];tl.innerHTML="";["#intent","#cname"].forEach(id=>{$(id).classList.add("wait")});$("#intent").textContent="Listening…";$("#cname").textContent="Unknown";
+  $("#newslot").classList.remove("in");$("#bkst").textContent="Holding slot";$("#bkst").classList.remove("ok");$("#chk1").classList.remove("on");$("#chk2").classList.remove("on");$("#toast").classList.remove("show");t0=performance.now();
+  let t=500;SAY.forEach(([w,s],i)=>{const dur=s.length*34;at(t,()=>line(w,s,dur));
+   if(i===0)at(t+dur,()=>set("#intent","New booking"));
+   if(i===1)at(t+dur*.6,()=>$("#newslot").classList.add("in"));
+   if(i===2)at(t+dur,()=>set("#cname","Sarah Chen"));
+   t+=dur+700});
+  at(t-200,()=>{$("#bkst").textContent="Confirmed";$("#bkst").classList.add("ok")});at(t+300,()=>$("#chk1").classList.add("on"));at(t+900,()=>$("#chk2").classList.add("on"));at(t+1300,()=>$("#toast").classList.add("show"));
+  at(t+7500,run)}
+ setInterval(()=>{if(!reduced&&tl.children.length){const s=Math.floor((performance.now()-t0)/1000);$("#clock").textContent="00:"+String(Math.min(59,s)).padStart(2,"0")}},500);
+ // live voice waveform
+ const cv=$("#voice"),cx=cv.getContext("2d");let cw=0,ch=0;const sz=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cw=r.width;ch=r.height;cv.width=cw*dpr;cv.height=ch*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};sz();addEventListener("resize",sz);
+ let lvl=0,col=[99,91,255];
+ function wave(now){const tgt=speaking?1:.12;lvl+=(tgt-lvl)*.08;const target=speaking==="c"?[232,113,10]:[99,91,255];col=col.map((v,i)=>v+(target[i]-v)*.08);
+  cx.clearRect(0,0,cw,ch);const N=Math.floor(cw/5),mid=ch/2,t=now/1000;
+  for(let i=0;i<N;i++){const x=i*5+2.5,e=Math.sin(Math.PI*i/N),n=(Math.sin(i*.55+t*7.3)*.5+Math.sin(i*.21-t*4.1)*.35+Math.sin(i*1.7+t*11)*.15),h=Math.max(1.5,(.18+.82*Math.abs(n))*e*lvl*(mid-6));
+   const g=cx.createLinearGradient(0,mid-h,0,mid+h);g.addColorStop(0,`rgba(${col.map(Math.round)},.95)`);g.addColorStop(1,`rgba(${col.map(Math.round)},.35)`);cx.fillStyle=g;
+   const w=2.6,r=1.3;cx.beginPath();cx.roundRect?cx.roundRect(x-w/2,mid-h,w,h*2,r):cx.rect(x-w/2,mid-h,w,h*2);cx.fill()}
+  requestAnimationFrame(wave)}
+ if(reduced){finalState();lvl=.5;wave(0)}else{run();requestAnimationFrame(wave)}
+})();
+
+// industries
+function showInd(i){const g=IND[i];$$(".tab").forEach((t,k)=>t.setAttribute("aria-selected",k==i));
+ $("#indcard").innerHTML='<img src="assets/'+g.img+'" alt="'+g.name+'" loading="lazy"><div class="ind-body"><span class="m">'+g.members.join(" · ")+'</span><h3>'+g.heading+'</h3><ul>'+g.benefits.map(b=>"<li>"+ICON.check+"<span>"+b+"</span></li>").join("")+"</ul></div>";}
+$$(".tab").forEach(t=>t.onclick=()=>showInd(+t.dataset.ind));showInd(0);
+
+// example call
+const au=$("#audio"),fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+let cur=-1;
+function setField(id,val){const b=$(id+" b");if(val){b.textContent=val;b.classList.remove("wait");$(id).classList.add("got")}else{b.textContent="Listening…";b.classList.add("wait");$(id).classList.remove("got")}}
+function sync(){const t=au.currentTime,d=au.duration||76;$("#fill").style.width=(t/d*100)+"%";$("#time").textContent=fmt(t)+" / "+fmt(d);
+ const k=TX.findIndex(([s,e])=>t>=s&&t<e);const idx=k<0?TX.length-1:k;
+ if(idx!==cur){cur=idx;const [, ,w,txt]=TX[idx];$("#line").textContent=txt;const sp=$("#who");sp.className="speaker"+(w==="caller"?" caller":"");sp.lastChild.textContent=w==="caller"?"Caller":NAME;}
+ setField("#f-service",t>=20.73?"Checkup and clean":"");setField("#f-customer",t>=27.58?"Jack Smith (new patient)":"");setField("#f-time",t>=56.65?"Wed 9 Sep, 10:00 am":"");
+ const done=t>=70.73;const st=$("#status");st.classList.toggle("done",done);st.querySelector(".ic").innerHTML=done?ICON.check:ICON.clock;
+ st.querySelector("strong").textContent=done?"Appointment booked":"Waiting for confirmation";st.querySelector(":scope > div > span").textContent=done?"Added to the calendar. Confirmation sent to Jack.":"Ready for the calendar and customer confirmation";}
+au.addEventListener("timeupdate",sync);au.addEventListener("loadedmetadata",sync);
+au.addEventListener("play",()=>$("#play").innerHTML=ICON.pause);au.addEventListener("pause",()=>$("#play").innerHTML=ICON.play);
+$("#play").onclick=()=>au.paused?au.play():au.pause();
+$("#back").onclick=()=>{au.currentTime=Math.max(0,au.currentTime-10);sync()};$("#fwd").onclick=()=>{au.currentTime=Math.min(au.duration||76,au.currentTime+10);sync()};
+$("#track").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*(au.duration||76);sync()};
+$$("[data-play]").forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>au.play().catch(()=>{}),450)}));
+
+// demo dashboard
+const D={calls:[
+ {id:"jack",ic:"g",name:"Jack Smith",sub:"New patient booking · 1:16",st:["g","Booked"],when:"Today, 9:42 am",sum:"New patient asked for a standard checkup. Booked for a checkup and clean on Wednesday 9 September at 10:00 am.",next:"Confirmation sent. Nothing for your team to do."},
+ {id:"jess",ic:"o",name:"Jess Morgan",sub:"Consultation enquiry · 0:58",st:["o","Callback"],when:"Today, 8:15 am",sum:"Jess asked about availability for a consultation next week and prefers late afternoons.",next:"Check availability and call Jess back."},
+ {id:"sarah",ic:"g",name:"Sarah Lee",sub:"Booking · 1:04",st:["g","Booked"],when:"Yesterday, 4:31 pm",sum:"Sarah booked an appointment for Thursday at 2:15 pm.",next:"Appointment confirmation sent."},
+ {id:"tom",ic:"b",name:"Tom Walker",sub:"After-hours enquiry · 0:41",st:["b","Message"],when:"Yesterday, 9:12 pm",sum:"Called after hours to ask about weekend opening times. Answered from your business information and took a message.",next:"No action needed. Message saved for the morning."}],
+ bookings:[
+ {id:"sarah",ic:"g",name:"Sarah Lee",sub:"Thursday · 2:15 pm",st:["g","Confirmed"],when:"Booked yesterday by phone",sum:"Appointment on Thursday at 2:15 pm. Booked by your receptionist during a phone call.",next:"Appointment confirmation sent."},
+ {id:"jack",ic:"g",name:"Jack Smith",sub:"Wednesday · 10:00 am",st:["g","Confirmed"],when:"Booked today by phone",sum:"New patient checkup and clean on Wednesday 9 September at 10:00 am.",next:"Confirmation sent to Jack."}],
+ followups:[
+ {id:"jess",ic:"o",name:"Jess Morgan",sub:"Call back about a consultation",st:["o","To do"],when:"From a call today, 8:15 am",sum:"Jess asked about availability for a consultation. She prefers late afternoons next week.",next:"Check availability and call Jess back."}]};
+const TITLES={calls:"Calls",bookings:"Bookings",followups:"Follow-ups"};const ICS={g:ICON.cal,o:ICON.clock,b:ICON.phone};
+let tab="calls";
+function openDemo(t,rec){tab=t||"calls";$("#modal").classList.add("open");document.body.style.overflow="hidden";render(rec)}
+function closeDemo(){$("#modal").classList.remove("open");document.body.style.overflow=""}
+function render(rec){$$(".dtab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$("#dtitle").textContent=TITLES[tab];
+ const list=D[tab];const sel=list.find(r=>r.id===rec)||list[0];
+ $("#dlist").innerHTML=list.map(r=>'<button class="drow'+(r===sel?" on":"")+'" data-id="'+r.id+'"><span class="ic '+r.ic+'">'+(ICS[r.ic])+'</span><div><strong>'+r.name+'</strong><span>'+r.sub+'</span></div><span class="st '+r.st[0]+'">'+r.st[1]+'</span></button>').join("");
+ $("#ddetail").innerHTML='<span class="st '+sel.st[0]+'" style="border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">'+sel.st[1]+'</span><h4>'+sel.name+'</h4><div class="meta">'+sel.when+'</div><div class="dblock"><b>SUMMARY</b><p>'+sel.sum+'</p></div><div class="dblock next"><b>NEXT STEP</b><p>'+sel.next+'</p></div>';
+ $$(".drow").forEach(b=>b.onclick=()=>render(b.dataset.id));}
+$$("[data-demo]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openDemo(b.dataset.demo,b.dataset.record)}));
+$$(".dtab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+$("#close").onclick=closeDemo;$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeDemo()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeDemo()});
+
+// globe: rotating dotted sphere with call arcs
+(function(){const c=$("#globe");if(!c)return;const x=c.getContext("2d");let W,R,dpr;
+ function size(){dpr=Math.min(2,devicePixelRatio||1);W=c.clientWidth;c.width=c.height=W*dpr;R=W*.42}size();addEventListener("resize",size);
+ const N=900,P=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.39996;P.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+ const hubs=[[.2,.35],[1.1,.15],[2.3,-.25],[3.4,.5],[4.4,-.1],[5.4,.3]].map(([lo,la])=>[Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)]);
+ let a=0;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function proj(p){const ca=Math.cos(a),sa=Math.sin(a),tl=.35,ct=Math.cos(tl),st=Math.sin(tl);let X=p[0]*ca-p[2]*sa,Z=p[0]*sa+p[2]*ca,Y=p[1];const Y2=Y*ct-Z*st,Z2=Y*st+Z*ct;return[W/2+X*R,W/2-Y2*R,Z2]}
+ function draw(){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,W);
+  const g=x.createRadialGradient(W/2,W/2,R*.2,W/2,W/2,R*1.15);g.addColorStop(0,"rgba(99,91,255,.18)");g.addColorStop(1,"rgba(10,37,64,0)");x.fillStyle=g;x.beginPath();x.arc(W/2,W/2,R*1.15,0,7);x.fill();
+  for(const p of P){const [u,v,z]=proj(p);if(z<-.05)continue;x.fillStyle="rgba(173,189,204,"+(.25+z*.55)+")";x.beginPath();x.arc(u,v,1.1+z*.7,0,7);x.fill()}
+  for(let i=0;i<hubs.length;i++){const A=hubs[i],B=hubs[(i+2)%hubs.length];const pa=proj(A),pb=proj(B);if(pa[2]<0||pb[2]<0)continue;
+   const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,mz=(A[2]+B[2])/2,l=Math.hypot(mx,my,mz)||1,k=1.35/l,pm=proj([mx*k,my*k,mz*k]);
+   x.strokeStyle="rgba(128,233,255,.55)";x.lineWidth=1.4;x.beginPath();x.moveTo(pa[0],pa[1]);x.quadraticCurveTo(pm[0],pm[1],pb[0],pb[1]);x.stroke()}
+  const t=performance.now()/1000;for(const h of hubs){const [u,v,z]=proj(h);if(z<0)continue;const pr=(t%1.6)/1.6;x.fillStyle="rgba(128,233,255,"+(1-pr)*.6+")";x.beginPath();x.arc(u,v,4+pr*12,0,7);x.fill();x.fillStyle="#80e9ff";x.beginPath();x.arc(u,v,3.6,0,7);x.fill()}
+  if(!still){a+=.0025;requestAnimationFrame(draw)}}
+ draw()})();
+</script>
+</body></html>
